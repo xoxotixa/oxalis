@@ -815,3 +815,19 @@ html:not(.anim) .cv-pulse{display:none}
 :root:not([data-theme="light"]) .plan{background:linear-gradient(180deg,#11161c,#0a0d11)}
 :root:not([data-theme="light"]) .plan--feat{background:radial-gradient(90% 60% at 100% 0%,rgba(124,199,155,.11),transparent 60%),linear-gradient(180deg,#11161c,#0a0d11)}
 :root:not([data-theme="light"]) .ox-input,:root:not([data-theme="light"]) .dv-chip{background:#0d1116;border-color:#29323d}
+
+/* ===== Page « Qui sommes-nous » ===== */
+.about{display:grid;gap:48px;align-items:center}
+.about__photo{position:relative;margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--surface);max-width:480px;width:100%;justify-self:center}
+.about__photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.about__photo figcaption{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:12px;background:rgba(5,6,8,.72);color:#eef1f2;font-size:12px;letter-spacing:.04em;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.about__photo figcaption span:last-child{color:#8fd0aa}
+.about__txt{display:grid;gap:20px}
+.about__txt>p:not(.label){margin:0;color:var(--ink-muted);font-size:18px;line-height:1.65}
+.about__links{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:8px}
+@media (min-width:900px){.about{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px}.reasons--2{grid-template-columns:1fr 1fr;column-gap:56px}}
+/* En-tête : 6 liens tiennent sur une ligne ; entre 1000 et 1199 px, liens resserrés et bouton devis masqué (le lien Contact reste) */
+.hd__nav a{white-space:nowrap}
+@media (min-width:1000px) and (max-width:1199px){.hd__nav a{padding:10px 9px;font-size:14px}.hd__nav a::after{left:9px;right:9px}.hd__cta{display:none}}
+.about__facts{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.about__facts li{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-family:var(--font-mono,"Geist Mono",monospace);font-size:12px;letter-spacing:.04em;color:var(--accent-big)}
