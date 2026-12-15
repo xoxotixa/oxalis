@@ -16,9 +16,9 @@
   if (!reduce) root.classList.add('anim');
   // Intro de l'accueil : une fois le rideau levé, le calque est retiré.
   if (root.classList.contains('has-intro')) {
-    setTimeout(function () { root.classList.add('intro-done'); }, 5650);
+    setTimeout(function () { root.classList.add('intro-done'); }, 3500);
     // Écran de chargement de l'intro : textes successifs, pourcentage et barre qui avancent par à-coups
-    // (petites pauses vers 27 %, 62 % et 90 %), de 0,6 s à 4,1 s.
+    // (petites pauses vers 27 %, 62 % et 90 %), de 0,45 s à 1,8 s.
     var steps = ['> initialisation', '> chargement des pixels', '> connexion au réseau', '> optimisation', '> prêt'];
     var curve = [[0, 0], [.16, .22], [.3, .27], [.46, .58], [.58, .62], [.76, .88], [.88, .9], [1, 1]];
     var load = function (k) {
@@ -32,11 +32,11 @@
     var t0 = performance.now(), pctEl = null, txtEl = null, barEl = null;
     var tick = function (now) {
       pctEl = pctEl || doc.querySelector('[data-intro-pct]'); txtEl = txtEl || doc.querySelector('[data-intro-text]'); barEl = barEl || doc.querySelector('.intro__bar i');
-      var k = clamp((now - t0 - 600) / 3500, 0, 1), e = load(k);
+      var k = clamp((now - t0 - 450) / 1350, 0, 1), e = load(k);
       if (pctEl) pctEl.textContent = ('00' + Math.round(e * 100)).slice(-3) + ' %';
       if (barEl) barEl.style.transform = 'scaleX(' + e.toFixed(4) + ')';
       if (txtEl) txtEl.textContent = steps[Math.min(steps.length - 1, Math.floor(e * (steps.length - 1) + (e >= 1 ? 1 : 0)))];
-      if (now - t0 < 4300) requestAnimationFrame(tick);
+      if (now - t0 < 2000) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   }

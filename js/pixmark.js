@@ -45,8 +45,8 @@
     var raf = 0, visible = true, awake = true, laidOut = false, started = false;
     var bands = [], bandsAt = 0;
     var ink, warm, hot;
-    // Assemblage : il démarre quand le rideau de l'intro s'ouvre (≈ 4,7 s), sinon presque tout de suite.
-    var startAt = ASSEMBLE ? (document.documentElement.classList.contains('has-intro') ? 4700 : 250) : 0;
+    // Assemblage : il démarre quand le rideau de l'intro s'ouvre (≈ 2,45 s), sinon presque tout de suite.
+    var startAt = ASSEMBLE ? (document.documentElement.classList.contains('has-intro') ? 2450 : 250) : 0;
 
     function readColors() {
       var light = document.documentElement.getAttribute('data-theme') === 'light';
