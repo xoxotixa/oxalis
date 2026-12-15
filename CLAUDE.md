@@ -1,16 +1,17 @@
 # Oxalis — site vitrine
 
-Site vitrine (accueil, page tarifs, page devis, page qui sommes-nous) pour **Oxalis**, l'agence web d'Adrien Eloy (micro-entreprise, Reims). Oxalis crée, entretient et automatise le site internet des artisans, TPE et PME de Reims, de la Marne et du Grand Est. Le site est hébergé sur **Netlify** et le domaine prévu est `agence-oxalis.fr`.
+Site vitrine (accueil, pages tarifs, devis, qui sommes-nous et FAQ) pour **Oxalis**, l'agence web d'Adrien Eloy (micro-entreprise, Reims). Oxalis crée, entretient et automatise le site internet des artisans, TPE et PME de Reims, de la Marne et du Grand Est. Le site est hébergé sur **Netlify** et le domaine prévu est `agence-oxalis.fr`.
 
 Tout le contenu est en **français**, avec un vouvoiement chaleureux, sans jargon, et « on » pour parler de l'agence. Les explications données à Adrien se font aussi en français.
 
 ## Structure
 
 ```
-index.html              accueil (/) : hero, constat, services, ce qu'on fait pour vous, méthode, réalisations, pourquoi, FAQ, contact
+index.html              accueil (/) : hero, constat, services, ce qu'on fait pour vous, méthode, réalisations, pourquoi, contact
 tarifs/index.html       page « Tarifs » (/tarifs/) : offres « Sur devis », devis en 3 étapes, bandeau vers /devis/
 devis/index.html        page « Demande de devis » (/devis/) : formulaire complet + coordonnées
 qui-sommes-nous/index.html  page « Qui sommes-nous » (/qui-sommes-nous/) : portrait d'Adrien (assets/adrien-eloy.webp), son parcours (20 ans, rémois, ancien agent de collecte des déchets, autodidacte, sportif et discipliné), 4 valeurs, bandeau devis
+faq/index.html          page « FAQ » (/faq/) : l'accordéon des questions (sorti de l'accueil à la demande d'Adrien), données structurées FAQPage, bandeau contact
 css/site.css            tout le design commun aux trois pages (variables en haut du fichier)
 css/exemple.css         styles du site exemple intégré (classes mx-) et de sa fenêtre (classes emb-), accueil seulement
 css/visuels.css         maquette qui se construit (mk-), globe 3D, cerveau et réseau (viz-), mini-sites des autres métiers (ms-)
@@ -25,7 +26,7 @@ assets/                 logo blanc/vert (mode nuit), logo foncé oxalis-logo-som
 favicon.ico, favicon.png (64 px), favicon-32.png, apple-touch-icon.png (180 px) : icône « O vert sur noir » (proposition n° 16 choisie par Adrien), O du logo en vert #7cc79b sur carré noir #050608
 netlify.toml            publication du dossier tel quel, en-têtes de cache et de sécurité
 404.html                page « introuvable » (servie automatiquement par Netlify)
-robots.txt, sitemap.xml référencement : les 4 pages (mettre à jour lastmod après un gros changement)
+robots.txt, sitemap.xml référencement : les 5 pages (mettre à jour lastmod après un gros changement)
 assets/partage.jpg      image de partage 1200 × 630 (og:image) : le premier écran du site
 ```
 
@@ -81,11 +82,11 @@ C'est un mélange voulu par Adrien. La mise en page est éditoriale : très gran
 - Les classes du site exemple sont préfixées `mx-`. Ses interactions (menu, types de travaux, avant/après, faux formulaire) sont dans `js/site.js`, bloc « Site exemple intégré ».
 - Un élément qui s'ouvre ou se ferme est un vrai `<button>` avec `aria-expanded`.
 - Le panneau Mentions légales est copié à la fin de chaque page (style, balisage et script). Il s'ouvre avec tout lien vers `#mentions-legales` ou `#mentions-legales-donnees`.
-- En-tête, menu mobile, pied de page et panneau Mentions légales sont **identiques dans les quatre pages** (accueil, tarifs, devis, qui sommes-nous). Une modification se fait dans les quatre fichiers. Le menu a 6 liens : entre 1000 et 1199 px ils sont resserrés et le bouton devis de l'en-tête est masqué.
+- En-tête, menu mobile, pied de page et panneau Mentions légales sont **identiques dans les cinq pages** (accueil, tarifs, devis, qui sommes-nous, FAQ). Une modification se fait dans les cinq fichiers. Le menu a 6 liens : entre 1000 et 1199 px ils sont resserrés et le bouton devis de l'en-tête est masqué.
 
 ## Sections de l'accueil (dans l'ordre)
 
-Hero (logo en pixels + titre centré) → Le constat (le bandeau défilant a été retiré à la demande d'Adrien) `#constat` → Services `#services` → Nos services `#nos-services` (Sites internet / Automatisations + exemple d'automatisation) → Méthode `#methode` → Réalisations `#realisations` (site exemple « Maçonnerie & Rénovation », entreprise fictive, puis les mini-sites « Autres métiers ») → Pourquoi `#pourquoi` (4 raisons + zone d'intervention avec le globe des avis) → FAQ `#faq` (accordéon néo-brutaliste, une seule question ouverte à la fois grâce à `name="faq"`) → Contact `#contact` → pied de page. Le formulaire est sur `/devis/`, les offres sur `/tarifs/`.
+Hero (logo en pixels + titre centré) → Le constat (le bandeau défilant a été retiré à la demande d'Adrien) `#constat` → Services `#services` → Nos services `#nos-services` (Sites internet / Automatisations + exemple d'automatisation) → Méthode `#methode` → Réalisations `#realisations` (site exemple « Maçonnerie & Rénovation », entreprise fictive, puis les mini-sites « Autres métiers ») → Pourquoi `#pourquoi` (4 raisons + zone d'intervention avec le globe des avis) → Contact `#contact` → pied de page. Le formulaire est sur `/devis/`, les offres sur `/tarifs/`, la FAQ sur `/faq/` (accordéon néo-brutaliste, une seule question ouverte à la fois grâce à `name="faq"` ; ses données structurées FAQPage sont à mettre à jour si une question change).
 
 ## Avis Google sur le globe (avis.json)
 

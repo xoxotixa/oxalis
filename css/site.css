@@ -831,3 +831,6 @@ html:not(.anim) .cv-pulse{display:none}
 @media (min-width:1000px) and (max-width:1199px){.hd__nav a{padding:10px 9px;font-size:14px}.hd__nav a::after{left:9px;right:9px}.hd__cta{display:none}}
 .about__facts{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .about__facts li{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-family:var(--font-mono,"Geist Mono",monospace);font-size:12px;letter-spacing:.04em;color:var(--accent-big)}
+/* Page FAQ (/faq/) : l'accordéon seul, centré, sans défilement fixe */
+.faq-page{display:grid;gap:96px}
+.faq-page .ox-faq{max-width:860px;width:100%}
