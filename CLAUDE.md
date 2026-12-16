@@ -10,7 +10,7 @@ Tout le contenu est en **français**, avec un vouvoiement chaleureux, sans jargo
 index.html              accueil (/) : hero, constat, services, ce qu'on fait pour vous, méthode, réalisations, pourquoi, contact
 tarifs/index.html       page « Tarifs » (/tarifs/) : offres « Sur devis », devis en 3 étapes, bandeau vers /devis/
 devis/index.html        page « Demande de devis » (/devis/) : formulaire complet + coordonnées
-qui-sommes-nous/index.html  page « Qui sommes-nous » (/qui-sommes-nous/) : portrait d'Adrien (assets/adrien-eloy.webp), son parcours (20 ans, rémois, ancien agent de collecte des déchets, autodidacte, sportif et discipliné), 4 valeurs, bandeau devis
+qui-sommes-nous/index.html  page « Qui sommes-nous » (/qui-sommes-nous/) : portrait d'Adrien (assets/adrien-eloy.webp), sa présentation au présent (20 ans, rémois, autodidacte, sportif et discipliné ; Adrien ne veut pas parler de son passé), 4 valeurs, bandeau devis
 faq/index.html          page « FAQ » (/faq/) : l'accordéon des questions (sorti de l'accueil à la demande d'Adrien), données structurées FAQPage, bandeau contact
 creation-site-internet-reims/index.html  page locale (/creation-site-internet-reims/) pour la recherche « création site internet Reims » : texte, ce qui est compris, communes, métiers, 3 étapes ; JSON-LD Service. Liée depuis la zone d'intervention de l'accueil et le pied de page
 conseils/               articles conseils (/conseils/ + un dossier par article) : site-internet-artisan, fiche-google-artisan ; JSON-LD Article, auteur Adrien. Nouvel article = nouveau dossier + carte dans conseils/index.html + sitemap
