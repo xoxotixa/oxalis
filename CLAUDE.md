@@ -16,13 +16,12 @@ creation-site-internet-reims/index.html  page locale (/creation-site-internet-re
 conseils/               articles conseils (/conseils/ + un dossier par article) : site-internet-artisan, fiche-google-artisan ; JSON-LD Article, auteur Adrien. Nouvel article = nouveau dossier + carte dans conseils/index.html + sitemap
 css/site.css            tout le design commun aux trois pages (variables en haut du fichier)
 css/exemple.css         styles du site exemple intégré (classes mx-) et de sa fenêtre (classes emb-), accueil seulement
-css/visuels.css         maquette qui se construit (mk-), globe 3D, cerveau et réseau (viz-), mini-sites des autres métiers (ms-)
+css/visuels.css         maquette qui se construit (mk-), ancien globe (inutilisé), cerveau et réseau (viz-), mini-sites des autres métiers (ms-)
 js/site.js              animations et interactions des trois pages (apparitions, en-tête, menu, services, site exemple, formulaire…)
 js/visuels.js           maquette qui se construit, cerveau et réseau de nœuds (data-viz) ; l'ancien globe 2D (data-globe) n'est plus utilisé
-js/globe-avis.js        globe 3D des avis clients dans le hero (module, accueil seulement), lit /avis.json
-js/vendor/cobe.esm.js   bibliothèque du globe WebGL (cobe 2.0.1, MIT), copie locale : aucun chargement extérieur
+js/carte-avis.js        carte de France des avis clients (accueil, section « Pourquoi »), lit /avis.json ; le fond de carte SVG est écrit dans index.html
 js/pixmark.js           logo OXALIS en pixels : géant dans le hero de l'accueil, et tout en bas du pied de page (toutes les pages)
-avis.json               les avis Google affichés sur le globe, à remplir à la main (voir plus bas)
+avis.json               les avis Google affichés sur la carte de France, à remplir à la main (voir plus bas)
 fonts/                  polices auto-hébergées (woff2) + fonts.css + licences OFL
 assets/                 logo blanc/vert (mode nuit), logo foncé oxalis-logo-sombre.png (mode jour), 3 photos du site exemple (webp)
 favicon.ico, favicon.png (64 px), favicon-32.png, apple-touch-icon.png (180 px) : icône « O vert sur noir » (proposition n° 16 choisie par Adrien), O du logo en vert #7cc79b sur carré noir #050608
@@ -48,7 +47,7 @@ Le formulaire ne peut pas envoyer en local : il affiche son message d'erreur, c'
 
 C'est un mélange voulu par Adrien. La mise en page est éditoriale : très grande typographie, beaucoup d'espace, de fins traits de séparation (`.hair`), des étiquettes numérotées (`.label` avec `<b>01</b>`). Les effets marquants viennent de la première version :
 - **plus de cases animées en fond** : Adrien a fait retirer la traînée verte sous la souris, l'onde au clic et les cases qui s'allument seules (`js/grid.js` supprimé). Le calque `.ox-grid` reste, fixe et sans animation : cases gris foncé à peine visibles la nuit (`--grid-line:#101418`), fine grille le jour (Adrien trouvait le fond trop vide sans) ;
-- le **globe 3D des avis** (cobe) dans la section « Pourquoi choisir Oxalis », à la place de l'ancien schéma de zone. La carte de l'avis s'affiche dessous quand `avis.json` contient des avis ;
+- la **carte de France des avis** dans la section « Pourquoi choisir Oxalis » (remplace le globe 3D, à la demande d'Adrien) : départements en SVG (données IGN / Etalab, licence ouverte, via le dépôt france-geojson, simplifiées et projetées ; projection dans `data-geo`), Grand Est et Marne en vert, Reims avec un point et des ondes, un point aux initiales de chaque client sur sa ville ; la carte de l'avis s'affiche dessous quand `avis.json` contient des avis ;
 - le **grand logo OXALIS en pixels** tout en bas du pied de page (`js/pixmark.js`). Les carrés sont lus dans `assets/oxalis-logo.png`. Sous la souris ou le doigt, ils s'écartent, passent au vert et « buguent » avec des bandes décalées ; un clic envoie une onde de choc ;
 - les **mini-sites des autres métiers** sous le site exemple, avec une page qui défile au survol ;
 - le **cerveau** dans la carte Automatisation de `/tarifs/` et le **réseau** dans la colonne contact de `/devis/` ;
@@ -59,7 +58,7 @@ C'est un mélange voulu par Adrien. La mise en page est éditoriale : très gran
 - Un petit script dans `<head>` pose `data-theme="dark"` ou `"light"` sur `<html>` avant l'affichage : choix enregistré, sinon réglage de l'appareil.
 - Les couleurs du mode jour sont dans le bloc « Mode jour » à la fin de `css/site.css` (variables redéfinies sous `:root[data-theme="light"]`, puis quelques retouches).
 - `--accent-big` est la couleur des grands textes verts : vert sauge la nuit, vert plus foncé le jour pour rester lisible.
-- Le logo existe en deux versions (`.logo-d` la nuit, `.logo-l` le jour). Le globe change de couleurs selon le thème (`js/visuels.js`). La maquette et le site exemple restent sombres, comme des écrans. Le cerveau (/tarifs/) et le réseau (/devis/) passent sur fond clair en mode jour (demande d'Adrien), couleurs dans `js/visuels.js` et `css/visuels.css`.
+- Le logo existe en deux versions (`.logo-d` la nuit, `.logo-l` le jour). La carte de France change de couleurs selon le thème (`css/site.css`, bloc « Carte de France des avis »). La maquette et le site exemple restent sombres, comme des écrans. Le cerveau (/tarifs/) et le réseau (/devis/) passent sur fond clair en mode jour (demande d'Adrien), couleurs dans `js/visuels.js` et `css/visuels.css`.
 - Tout nouvel élément doit être vérifié dans les deux thèmes.
 
 **Animations** (`js/site.js`) :
@@ -75,7 +74,7 @@ C'est un mélange voulu par Adrien. La mise en page est éditoriale : très gran
 - Exemple d'automatisation (`[data-flow]`) : la ligne se remplit et les étapes s'allument au fil du défilement.
 - Méthode : barres qui se remplissent l'une après l'autre.
 - Réalisations : la fenêtre du site exemple se redresse en arrivant (`.emb-stage`).
-- Zone d'intervention : cercles qui se dessinent et ondes autour de Reims.
+- Zone d'intervention : ondes autour de Reims sur la carte de France, points des clients qui apparaissent un à un.
 - En-tête qui se cache en descendant et revient en remontant. Menu mobile plein écran.
 - Boutons `[data-magnet]` aimantés, uniquement avec une souris.
 
@@ -88,9 +87,9 @@ C'est un mélange voulu par Adrien. La mise en page est éditoriale : très gran
 
 ## Sections de l'accueil (dans l'ordre)
 
-Hero (logo en pixels + titre centré) → Le constat (le bandeau défilant a été retiré à la demande d'Adrien) `#constat` → Services `#services` → Nos services `#nos-services` (Sites internet / Automatisations + exemple d'automatisation) → Méthode `#methode` → Réalisations `#realisations` (site exemple « Maçonnerie & Rénovation », entreprise fictive, puis les mini-sites « Autres métiers ») → Pourquoi `#pourquoi` (4 raisons + zone d'intervention avec le globe des avis) → Contact `#contact` → pied de page. Le formulaire est sur `/devis/`, les offres sur `/tarifs/`, la FAQ sur `/faq/` (accordéon néo-brutaliste, une seule question ouverte à la fois grâce à `name="faq"` ; ses données structurées FAQPage sont à mettre à jour si une question change).
+Hero (logo en pixels + titre centré) → Le constat (le bandeau défilant a été retiré à la demande d'Adrien) `#constat` → Services `#services` → Nos services `#nos-services` (Sites internet / Automatisations + exemple d'automatisation) → Méthode `#methode` → Réalisations `#realisations` (site exemple « Maçonnerie & Rénovation », entreprise fictive, puis les mini-sites « Autres métiers ») → Pourquoi `#pourquoi` (4 raisons + zone d'intervention avec la carte de France des avis) → Contact `#contact` → pied de page. Le formulaire est sur `/devis/`, les offres sur `/tarifs/`, la FAQ sur `/faq/` (accordéon néo-brutaliste, une seule question ouverte à la fois grâce à `name="faq"` ; ses données structurées FAQPage sont à mettre à jour si une question change).
 
-## Avis Google sur le globe (avis.json)
+## Avis Google sur la carte de France (avis.json)
 
 Google ne donne pas la ville des auteurs d'avis, et son API demanderait une clé et un service tiers : les avis sont donc **copiés à la main** dans `avis.json`, à la racine du site. Il ne faut **jamais inventer d'avis** : seulement de vrais avis Google d'Adrien, avec l'accord implicite de leur publication publique sur Google.
 
@@ -115,7 +114,7 @@ Google ne donne pas la ville des auteurs d'avis, et son API demanderait une clé
 
 - `nom`, `ville`, `lat`, `lng` et `texte` sont obligatoires. Un avis incomplet est ignoré.
 - Coordonnées de quelques villes : Reims 49.26 / 4.03, Épernay 49.04 / 3.96, Châlons-en-Champagne 48.96 / 4.36, Charleville-Mézières 49.77 / 4.72, Troyes 48.30 / 4.08, Paris 48.86 / 2.35.
-- Le globe affiche Reims en vert, une pastille avec les initiales de chaque client (pas de photo, pour ne rien charger depuis Google), et la carte de l'avis mis en avant. Le défilement est automatique toutes les ~5 s ; survol, clic, flèches ‹ › et glisser pour tourner.
+- La carte affiche Reims en vert, un point avec les initiales de chaque client sur sa ville (pas de photo, pour ne rien charger depuis Google ; plusieurs clients d'une même ville sont répartis en petit cercle ; seulement la France métropolitaine), et la carte de l'avis mis en avant. Le défilement est automatique toutes les ~5 s ; survol, clic et flèches ‹ ›.
 - `lienGoogle` : lien d'avis de la fiche Google d'Adrien (`https://g.page/r/CXz7WgbvWcZNEBM/review`, fiche validée le 16/12/2026). Il ajoute le lien « Donner votre avis sur Google » sous l'avis affiché (visible seulement quand il y a au moins un avis).
 - Pour tester sans publier, intercepter `/avis.json` dans le navigateur de test : ne jamais pousser d'avis d'essai.
 
