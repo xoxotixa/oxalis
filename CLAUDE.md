@@ -1,6 +1,6 @@
 # Oxalis — site vitrine
 
-Site vitrine (accueil, pages tarifs, devis, qui sommes-nous et FAQ) pour **Oxalis**, l'agence web d'Adrien Eloy (micro-entreprise, Reims). Oxalis crée, entretient et automatise le site internet des artisans, TPE et PME de Reims, de la Marne et du Grand Est. Le site est hébergé sur **Netlify** et le domaine prévu est `agence-oxalis.fr`.
+Site vitrine (accueil, pages tarifs, devis, qui sommes-nous, FAQ, création de site à Reims et conseils) pour **Oxalis**, l'agence web d'Adrien Eloy (micro-entreprise, Reims). Oxalis crée, entretient et automatise le site internet des artisans, TPE et PME de Reims, de la Marne et du Grand Est. Le site est hébergé sur **Netlify** et le domaine prévu est `agence-oxalis.fr`.
 
 Tout le contenu est en **français**, avec un vouvoiement chaleureux, sans jargon, et « on » pour parler de l'agence. Les explications données à Adrien se font aussi en français.
 
@@ -12,6 +12,8 @@ tarifs/index.html       page « Tarifs » (/tarifs/) : offres « Sur devis », d
 devis/index.html        page « Demande de devis » (/devis/) : formulaire complet + coordonnées
 qui-sommes-nous/index.html  page « Qui sommes-nous » (/qui-sommes-nous/) : portrait d'Adrien (assets/adrien-eloy.webp), son parcours (20 ans, rémois, ancien agent de collecte des déchets, autodidacte, sportif et discipliné), 4 valeurs, bandeau devis
 faq/index.html          page « FAQ » (/faq/) : l'accordéon des questions (sorti de l'accueil à la demande d'Adrien), données structurées FAQPage, bandeau contact
+creation-site-internet-reims/index.html  page locale (/creation-site-internet-reims/) pour la recherche « création site internet Reims » : texte, ce qui est compris, communes, métiers, 3 étapes ; JSON-LD Service. Liée depuis la zone d'intervention de l'accueil et le pied de page
+conseils/               articles conseils (/conseils/ + un dossier par article) : site-internet-artisan, fiche-google-artisan ; JSON-LD Article, auteur Adrien. Nouvel article = nouveau dossier + carte dans conseils/index.html + sitemap
 css/site.css            tout le design commun aux trois pages (variables en haut du fichier)
 css/exemple.css         styles du site exemple intégré (classes mx-) et de sa fenêtre (classes emb-), accueil seulement
 css/visuels.css         maquette qui se construit (mk-), globe 3D, cerveau et réseau (viz-), mini-sites des autres métiers (ms-)
@@ -26,7 +28,7 @@ assets/                 logo blanc/vert (mode nuit), logo foncé oxalis-logo-som
 favicon.ico, favicon.png (64 px), favicon-32.png, apple-touch-icon.png (180 px) : icône « O vert sur noir » (proposition n° 16 choisie par Adrien), O du logo en vert #7cc79b sur carré noir #050608
 netlify.toml            publication du dossier tel quel, en-têtes de cache et de sécurité
 404.html                page « introuvable » (servie automatiquement par Netlify)
-robots.txt, sitemap.xml référencement : les 5 pages (mettre à jour lastmod après un gros changement)
+robots.txt, sitemap.xml référencement : les 9 pages (mettre à jour lastmod après un gros changement)
 assets/partage.jpg      image de partage 1200 × 630 (og:image) : le premier écran du site
 ```
 
@@ -82,7 +84,7 @@ C'est un mélange voulu par Adrien. La mise en page est éditoriale : très gran
 - Les classes du site exemple sont préfixées `mx-`. Ses interactions (menu, types de travaux, avant/après, faux formulaire) sont dans `js/site.js`, bloc « Site exemple intégré ».
 - Un élément qui s'ouvre ou se ferme est un vrai `<button>` avec `aria-expanded`.
 - Le panneau Mentions légales est copié à la fin de chaque page (style, balisage et script). Il s'ouvre avec tout lien vers `#mentions-legales` ou `#mentions-legales-donnees`.
-- En-tête, menu mobile, pied de page et panneau Mentions légales sont **identiques dans les cinq pages** (accueil, tarifs, devis, qui sommes-nous, FAQ). Une modification se fait dans les cinq fichiers. Le menu a 6 liens : entre 1000 et 1199 px ils sont resserrés et le bouton devis de l'en-tête est masqué.
+- En-tête, menu mobile, pied de page et panneau Mentions légales sont **identiques dans toutes les pages** (accueil, tarifs, devis, qui sommes-nous, FAQ, Reims, conseils et articles). Une modification se fait dans tous ces fichiers. Le pied de page a en plus les liens « Conseils » et « Création de site à Reims ». Le menu a 6 liens : entre 1000 et 1199 px ils sont resserrés et le bouton devis de l'en-tête est masqué.
 
 ## Sections de l'accueil (dans l'ordre)
 
@@ -129,7 +131,7 @@ Google ne donne pas la ville des auteurs d'avis, et son API demanderait une clé
 - **Contact :** contact@agence-oxalis.fr · 06 67 86 48 85 (`tel:+33667864885`) · LinkedIn https://www.linkedin.com/in/adrien-eloy-a9698928a/
 - **Éditeur :** Adrien Eloy, entrepreneur individuel, 24 rue Jane Addams, 51430 Bezannes · SIRET 130 950 876 00016 · TVA non applicable, art. 293 B du CGI
 - **Hébergeur :** Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis
-- **Référencement :** chaque page a `canonical`, `og:url` et `og:image` ; l'accueil a des données structurées JSON-LD (`ProfessionalService`) sans note ni avis : n'y ajouter des avis que s'ils sont réels.
+- **Référencement :** le `<h1>` de l'accueil est la ligne « Agence web à Reims · Création de sites internet pour artisans » (au-dessus du logo) ; le slogan « Votre métier, c'est votre passion… » est un `<p class="display hero__title">`. Titres des pages orientés mots-clés (« agence web Reims », « création site internet Reims »). Chaque page a `canonical`, `og:url` et `og:image` ; l'accueil a des données structurées JSON-LD (`ProfessionalService`) sans note ni avis : n'y ajouter des avis que s'ils sont réels.
 - **Prix :** **aucun prix affiché sur le site**, c'est le choix d'Adrien, car chaque demande est particulière. Tout est « sur devis » : site vitrine (maintenance comprise) et automatisation. Ne jamais remettre de montant, ni dans les textes, ni dans la FAQ, ni dans les balises meta.
 - **Maintenance :** 6 mois minimum, puis sans engagement.
 - **Délais :** site livré en **5 jours** · réponse aux messages sous **24 h** · devis gratuit sous **48 h**

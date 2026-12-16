@@ -133,7 +133,7 @@
   doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('menu-open')) { setMenu(false); if (burger) burger.focus(); } });
 
   /* --- Effets liés au défilement (un seul calcul par image) --- */
-  var heroTitle = $('.hero h1'), heroEl = $('.hero');
+  var heroTitle = $('.hero .hero__title'), heroEl = $('.hero');
   var scrubs = $$('[data-scrub]');
   var svcItems = $$('.svc-item'), svcCount = $('.svc__count b'), svcBar = $('.svc__bar');
   var svcViz = $('[data-svc-viz]'), svcGraphs = svcViz ? $$('.svc-viz__g', svcViz) : [], svcVizT = $('[data-svc-viz-t]'), svcVizAct = 0;
