@@ -118,7 +118,7 @@ async function init(wrap) {
       '</div><blockquote class="avis-card__q"><p>' + esc(a.texte) + '</p></blockquote>' +
       '<figcaption class="avis-card__who"><span class="avis-card__av" aria-hidden="true">' + esc(initials(a.nom)) + '</span><span class="avis-card__name"><b>' + esc(a.nom) + '</b>' + (meta ? '<span>' + esc(meta) + '</span>' : '') + '</span>' +
       (a.lien ? '<a class="avis-card__link" href="' + esc(a.lien) + '" target="_blank" rel="noopener">Voir sur Google<span class="sr-only"> (nouvel onglet)</span></a>' : '') + '</figcaption>' +
-      (data.lienGoogle ? '<a class="avis-card__all" href="' + esc(data.lienGoogle) + '" target="_blank" rel="noopener">Tous nos avis Google →<span class="sr-only"> (nouvel onglet)</span></a>' : '');
+      (data.lienGoogle ? '<a class="avis-card__all" href="' + esc(data.lienGoogle) + '" target="_blank" rel="noopener">Donner votre avis sur Google →<span class="sr-only"> (nouvel onglet)</span></a>' : '');
     const prev = cardBox.querySelector('[data-avis-prev]'), next = cardBox.querySelector('[data-avis-next]');
     if (prev) prev.addEventListener('click', () => { feature((s.featured - 1 + items.length) % items.length, true); s.hold = performance.now() + HOLD_MS; });
     if (next) next.addEventListener('click', () => { feature((s.featured + 1) % items.length, true); s.hold = performance.now() + HOLD_MS; });

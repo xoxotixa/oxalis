@@ -116,7 +116,7 @@ Google ne donne pas la ville des auteurs d'avis, et son API demanderait une clé
 - `nom`, `ville`, `lat`, `lng` et `texte` sont obligatoires. Un avis incomplet est ignoré.
 - Coordonnées de quelques villes : Reims 49.26 / 4.03, Épernay 49.04 / 3.96, Châlons-en-Champagne 48.96 / 4.36, Charleville-Mézières 49.77 / 4.72, Troyes 48.30 / 4.08, Paris 48.86 / 2.35.
 - Le globe affiche Reims en vert, une pastille avec les initiales de chaque client (pas de photo, pour ne rien charger depuis Google), et la carte de l'avis mis en avant. Le défilement est automatique toutes les ~5 s ; survol, clic, flèches ‹ › et glisser pour tourner.
-- `lienGoogle` (fiche Google d'Adrien) ajoute le lien « Tous nos avis Google ».
+- `lienGoogle` : lien d'avis de la fiche Google d'Adrien (`https://g.page/r/CXz7WgbvWcZNEBM/review`, fiche validée le 16/12/2026). Il ajoute le lien « Donner votre avis sur Google » sous l'avis affiché (visible seulement quand il y a au moins un avis).
 - Pour tester sans publier, intercepter `/avis.json` dans le navigateur de test : ne jamais pousser d'avis d'essai.
 
 ## Formulaire de devis (Netlify Forms) — sur la page /devis/
